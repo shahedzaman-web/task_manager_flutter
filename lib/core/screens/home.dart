@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/providers/task_provider.dart';
 import 'package:flutter_application_1/core/screens/add_task.dart';
 import 'package:flutter_application_1/core/screens/edit_task.dart';
+import 'package:flutter_application_1/core/screens/profile.dart';
+
 import 'package:provider/provider.dart';
 import 'package:flutter_application_1/core/providers/auth_provider.dart';
 import 'package:flutter_application_1/core/network/apis.dart';
@@ -118,6 +120,15 @@ class _HomeState extends State<Home> {
               );
             },
             icon: const Icon(Icons.add, color: Colors.white),
+          ),
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => Profile()),
+              );
+            },
+            icon: const Icon(Icons.person, color: Colors.white),
           ),
           IconButton(
             onPressed: () {

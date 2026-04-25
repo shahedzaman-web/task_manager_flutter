@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/models/user_model.dart';
 import 'package:flutter_application_1/core/network/apis.dart';
 import 'package:flutter_application_1/core/providers/auth_provider.dart';
+import 'package:flutter_application_1/core/screens/register.dart';
 import 'package:provider/provider.dart';
 
 class Login extends StatefulWidget {
@@ -175,6 +176,24 @@ class _LoginState extends State<Login> {
                           ),
                         ),
                       ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text("Don't have an account?"),
+                        TextButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => Register()),
+                            );
+                          },
+                          child: const Text('Register'),
+                        ),
+                      ],
                     ),
                   ],
                 ),

@@ -64,12 +64,17 @@ class Api {
   // REGISTER
   static Future<Map<String, dynamic>> register(
     String username,
+    String email,
     String password,
   ) async {
     final res = await http.post(
       Uri.parse("$baseUrl/auth/register"),
       headers: _headers,
-      body: jsonEncode({"username": username, "password": password}),
+      body: jsonEncode({
+        "name": username,
+        "email": email,
+        "password": password,
+      }),
     );
 
     final data = jsonDecode(res.body);
@@ -80,6 +85,37 @@ class Api {
       return data;
     } else {
       throw Exception("Register failed");
+    }
+  }
+
+  //edit profile only avatarUri formdata
+  static Future<Map<String, dynamic>> editProfile(String avatarPath) async {
+    try {
+      final request = http.MultipartRequest(
+        'PUT',
+        Uri.parse("$baseUrl/auth/update-profile"),
+      );
+
+      request.headers.addAll(_headers);
+
+      // correct field name
+      request.files.add(
+        await http.MultipartFile.fromPath('avatarUrl', avatarPath),
+      );
+
+      final streamedResponse = await request.send();
+
+      final response = await http.Response.fromStream(streamedResponse);
+
+      final data = jsonDecode(response.body);
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        return data;
+      } else {
+        throw Exception(data['message'] ?? "Profile update failed");
+      }
+    } catch (e) {
+      throw Exception("Upload failed: $e");
     }
   }
 

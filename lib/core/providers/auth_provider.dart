@@ -50,6 +50,22 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  //register
+  Future<void> register(String name, String email, String password) async {
+    try {
+      final response = await Api.register(name, email, password);
+      login(response['token'], UserModel.fromJson(response['user']));
+    } catch (e) {
+      throw Exception('Registration failed: $e');
+    }
+  }
+
+  //update user from json
+  void updateUserFromJson(Map<String, dynamic> json) {
+    user = UserModel.fromJson(json);
+    notifyListeners();
+  }
+
   Future<void> logout() async {
     token = null;
     user = null;
